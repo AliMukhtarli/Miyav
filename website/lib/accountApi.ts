@@ -121,6 +121,20 @@ export function wallet(config: PublicConfig, session: Session) {
   return call<WalletRow[]>(config, session, "/rest/v1/rpc/my_wallet", { method: "POST", body: "{}" });
 }
 
+export type MemberStat = {
+  user_id: string;
+  average: number | string | null;
+  ratings: number;
+  completed: number;
+};
+
+export function memberStats(config: PublicConfig, session: Session, userId: string) {
+  return call<MemberStat[]>(config, session, "/rest/v1/rpc/member_stats", {
+    method: "POST",
+    body: JSON.stringify({ p_users: [userId] }),
+  });
+}
+
 export function withdrawals(config: PublicConfig, session: Session) {
   return call<{ id: string; amount: number; status: string; created_at: string }[]>(
     config,

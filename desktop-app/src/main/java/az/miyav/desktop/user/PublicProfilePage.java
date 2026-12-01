@@ -32,9 +32,12 @@ public final class PublicProfilePage extends UserPage {
     private final Label name = Components.label("", "detail-title");
     private final Label city = Components.label("", "muted");
     private final Label bio = Components.wrapped("");
-    private final Label rating = Components.label("", "stat-stars");
-    private final Label completed = Components.label("", "stat-value");
-    private final VBox stats = new VBox(8);
+    private final Label rating = Components.label("—", "stat-value");
+    private final Label ratingCaption = Components.label("", "stat-label");
+    private final Label completed = Components.label("0", "stat-value");
+    private VBox ratingTile;
+    private VBox completedTile;
+    private final HBox stats = new HBox(10);
     private final VBox activity = new VBox(8);
     private final Label phone = Components.label("", "muted");
     private final FlowPane listings = new FlowPane(16, 16);
@@ -72,7 +75,9 @@ public final class PublicProfilePage extends UserPage {
         back.setOnAction(event -> context.open("discover", null));
         HBox heading = new HBox(18, avatar, new VBox(6, name, city, bio));
         heading.setAlignment(Pos.CENTER_LEFT);
-        stats.getChildren().setAll(rating, completed);
+        ratingTile = ProfileStatTiles.tile(text("user.profile.tile_rating"), rating, ratingCaption);
+        completedTile = ProfileStatTiles.tile(text("user.profile.tile_completed"), completed, null);
+        stats.getChildren().setAll(completedTile, ratingTile);
         phone.setVisible(false);
         phone.setManaged(false);
         VBox identity = Components.card(heading, stats, phone);
@@ -144,17 +149,18 @@ public final class PublicProfilePage extends UserPage {
         bio.setManaged(!profile.bio().isBlank());
         boolean showRating = loaded.stats != null && loaded.stats.showRating();
         boolean showCompleted = loaded.stats != null && loaded.stats.showCompleted();
-        rating.setVisible(showRating);
-        rating.setManaged(showRating);
-        completed.setVisible(showCompleted);
-        completed.setManaged(showCompleted);
+        ratingTile.setVisible(showRating);
+        ratingTile.setManaged(showRating);
+        completedTile.setVisible(showCompleted);
+        completedTile.setManaged(showCompleted);
         stats.setVisible(showRating || showCompleted);
         stats.setManaged(showRating || showCompleted);
         if (showRating) {
-            rating.setText(text("user.profile.stat_stars", loaded.stats.average().orElseThrow().toPlainString()));
+            rating.setText(text("user.profile.tile_stars", loaded.stats.average().orElseThrow().toPlainString()));
+            ratingCaption.setText(text("user.profile.tile_reviews", loaded.stats.ratings()));
         }
         if (showCompleted) {
-            completed.setText(text("user.profile.stat_completed", loaded.stats.completed()));
+            completed.setText(Integer.toString(loaded.stats.completed()));
         }
         boolean self = loaded.viewer != null && profile.id().equals(loaded.viewer.userId());
         boolean showPhone = !self && loaded.viewer != null && profile.contactDigits().isPresent();

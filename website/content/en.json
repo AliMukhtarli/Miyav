@@ -276,6 +276,11 @@
     "statusDraft": "Draft — not on the public list",
     "statusActive": "Active — visible publicly",
     "statusAdopted": "Adopted",
-    "statusDeleted": "Hidden — not on the public list"
+    "statusDeleted": "Hidden — not on the public list",
+    "earnings": "Earnings",
+    "completedJobs": "Completed jobs",
+    "rating": "Rating",
+    "reviews": "ratings",
+    "noRating": "No ratings yet"
   }
 }

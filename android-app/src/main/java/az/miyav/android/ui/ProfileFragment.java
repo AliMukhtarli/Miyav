@@ -25,6 +25,8 @@ import az.miyav.common.locale.LocaleCode;
 import az.miyav.domain.user.User;
 import az.miyav.domain.walk.MemberStats;
 
+import java.math.BigDecimal;
+
 /** Account center: identity, preferences, privacy, and one sign-out plus account deletion. Pets stay on Home. */
 public class ProfileFragment extends Fragment {
     private static final String SUPPORT_WHATSAPP = "994503477306";
@@ -104,13 +106,24 @@ public class ProfileFragment extends Fragment {
             var session = app.auth().requireSession();
             User user = app.userService().current(session);
             MemberStats stats = profileStats(app, session, user.id());
-            return new Loaded(user, stats);
+            BigDecimal earned = null;
+            int completed = stats == null ? 0 : stats.completed();
+            try {
+                var wallet = app.wallets().wallet(session);
+                earned = wallet.earned();
+                if (stats == null) {
+                    completed = wallet.completedWalks();
+                }
+            } catch (RuntimeException ignored) {
+                earned = null;
+            }
+            return new Loaded(user, stats, earned, completed);
         }, loaded -> {
             if (binding == null) {
                 return;
             }
             binding.refresh.setRefreshing(false);
-            fill(loaded.user, loaded.stats);
+            fill(loaded);
         }, code -> {
             if (binding != null) {
                 binding.refresh.setRefreshing(false);
@@ -140,9 +153,28 @@ public class ProfileFragment extends Fragment {
         }
     }
 
-    private void fill(User user, MemberStats stats) {
+    private void fill(Loaded loaded) {
+        User user = loaded.user;
+        MemberStats stats = loaded.stats;
         binding.nameView.setText(user.fullName());
-        ProfileStats.bind(requireContext(), binding.statsRow, binding.ratingView, binding.jobsView, stats);
+        binding.earningsCard.labelView.setText(R.string.profile_stat_earnings);
+        binding.earningsCard.captionView.setVisibility(View.INVISIBLE);
+        binding.earningsCard.valueView.setText(loaded.earned == null
+                ? getString(R.string.profile_stat_none)
+                : getString(R.string.profile_stat_money, Labels.money(loaded.earned)));
+        binding.jobsCard.labelView.setText(R.string.profile_stat_completed);
+        binding.jobsCard.captionView.setVisibility(View.INVISIBLE);
+        binding.jobsCard.valueView.setText(String.valueOf(loaded.completed));
+        binding.ratingCard.labelView.setText(R.string.profile_stat_rating);
+        if (stats != null && stats.showRating()) {
+            binding.ratingCard.valueView.setText(getString(R.string.profile_stat_stars, Labels.rating(stats.average().orElseThrow())));
+            int count = stats.ratings();
+            binding.ratingCard.captionView.setText(getResources().getQuantityString(R.plurals.profile_rating_count, count, count));
+        } else {
+            binding.ratingCard.valueView.setText(R.string.profile_stat_none);
+            binding.ratingCard.captionView.setText(R.string.profile_rating_none);
+        }
+        binding.ratingCard.captionView.setVisibility(View.VISIBLE);
         String contact = user.phone() == null || user.phone().isBlank() ? user.email() : user.phone();
         String place = user.district().isEmpty() ? user.city() : user.city() + ", " + user.district();
         binding.metaView.setText(place.isEmpty() ? contact : getString(R.string.format_pair, contact, place));
@@ -233,6 +265,6 @@ public class ProfileFragment extends Fragment {
         });
     }
 
-    private record Loaded(User user, MemberStats stats) {
+    private record Loaded(User user, MemberStats stats, BigDecimal earned, int completed) {
     }
 }

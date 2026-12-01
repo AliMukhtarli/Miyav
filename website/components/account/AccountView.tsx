@@ -13,6 +13,7 @@ import {
   notifications,
   patchListing,
   pets,
+  memberStats,
   profile,
   savePet,
   saveProfile,
@@ -220,6 +221,11 @@ type AccountCopy = {
   statusActive: string;
   statusAdopted: string;
   statusDeleted: string;
+  earnings: string;
+  completedJobs: string;
+  rating: string;
+  reviews: string;
+  noRating: string;
 };
 
 function AuthPanel({
@@ -273,11 +279,70 @@ function ProfileForm({ config, session, copy, run }: PanelProps) {
   }, [config, session]);
   return (
     <form className="max-w-lg space-y-3" onSubmit={(event) => { event.preventDefault(); run(async () => { await saveProfile(config, session, { full_name: name, city, bio }); }); }}>
+      <ProfileStats config={config} session={session} copy={copy} />
       <input className="w-full rounded-2xl bg-paper p-3" value={name} onChange={(event) => setName(event.target.value)} />
       <input className="w-full rounded-2xl bg-paper p-3" value={city} onChange={(event) => setCity(event.target.value)} />
       <textarea className="w-full rounded-2xl bg-paper p-3" value={bio} onChange={(event) => setBio(event.target.value)} />
       <button className="rounded-full bg-forest px-4 py-2 text-sm text-cream" type="submit">{copy.save}</button>
     </form>
+  );
+}
+
+function moneyLabel(value: string | number | null | undefined) {
+  if (value == null || value === "") return "—";
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return "—";
+  return `${amount.toFixed(2).replace(/\.?0+$/, "")} ₼`;
+}
+
+function ProfileStats({ config, session, copy }: Omit<PanelProps, "run">) {
+  const [earned, setEarned] = useState("—");
+  const [completed, setCompleted] = useState("0");
+  const [rating, setRating] = useState("—");
+  const [reviews, setReviews] = useState(copy.noRating);
+  useEffect(() => {
+    let cancelled = false;
+    wallet(config, session)
+      .then((list) => {
+        if (cancelled) return;
+        const row = list[0];
+        setEarned(moneyLabel(row?.earned));
+        if (row?.completed != null) setCompleted(String(row.completed));
+      })
+      .catch(() => undefined);
+    memberStats(config, session, session.userId)
+      .then((rows) => {
+        if (cancelled || !rows[0]) return;
+        const row = rows[0];
+        setCompleted(String(row.completed ?? 0));
+        if (row.ratings > 0 && row.average != null) {
+          setRating(`${Number(row.average).toFixed(1)} ★`);
+          setReviews(`${row.ratings} ${copy.reviews}`);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [config, session, copy.noRating, copy.reviews]);
+  return (
+    <div className="grid grid-cols-3 items-stretch gap-3">
+      <article className="flex h-full min-w-0 flex-col rounded-2xl border border-ink/10 bg-paper p-3">
+        <p className="truncate text-xs text-ink/55">{copy.earnings}</p>
+        <p className="mt-2 truncate text-2xl font-semibold">{earned}</p>
+        <p className="min-h-4 text-xs text-ink/55" />
+      </article>
+      <article className="flex h-full min-w-0 flex-col rounded-2xl border border-ink/10 bg-paper p-3">
+        <p className="truncate text-xs text-ink/55">{copy.completedJobs}</p>
+        <p className="mt-2 truncate text-2xl font-semibold">{completed}</p>
+        <p className="min-h-4 text-xs text-ink/55" />
+      </article>
+      <article className="flex h-full min-w-0 flex-col rounded-2xl border border-ink/10 bg-paper p-3">
+        <p className="truncate text-xs text-ink/55">{copy.rating}</p>
+        <p className="mt-2 truncate text-2xl font-semibold">{rating}</p>
+        <p className="min-h-4 truncate text-xs text-ink/55">{reviews}</p>
+      </article>
+    </div>
   );
 }
 

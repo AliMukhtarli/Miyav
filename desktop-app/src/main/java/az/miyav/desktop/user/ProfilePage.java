@@ -21,6 +21,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
@@ -28,6 +29,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -36,9 +38,11 @@ import java.util.UUID;
 public final class ProfilePage extends UserPage {
     private static final String SUPPORT_WHATSAPP = "994503477306";
     private static final double AVATAR = 128;
-    private final Label completed = Components.label("", "stat-value");
-    private final Label rating = Components.label("", "stat-stars");
-    private VBox statsCard;
+    private final Label earnings = Components.label("—", "stat-value");
+    private final Label completed = Components.label("0", "stat-value");
+    private final Label rating = Components.label("—", "stat-value");
+    private final Label ratingCaption = Components.label("", "stat-label");
+    private HBox statsRow;
     private final StackPane avatar = new StackPane();
     private final Label email = Components.label("", "muted");
     private final TextField fullName = new TextField();
@@ -142,13 +146,10 @@ public final class ProfilePage extends UserPage {
         Button notices = new Button(text("user.nav.notifications"));
         notices.getStyleClass().add("ghost");
         notices.setOnAction(event -> context.open("notifications", null));
-        completed.setVisible(false);
-        completed.setManaged(false);
-        rating.setVisible(false);
-        rating.setManaged(false);
-        statsCard = Components.card(text("user.profile.stats"), Components.row(28, rating, completed));
-        statsCard.setVisible(false);
-        statsCard.setManaged(false);
+        statsRow = ProfileStatTiles.row(
+                ProfileStatTiles.tile(text("user.profile.tile_earnings"), earnings, null),
+                ProfileStatTiles.tile(text("user.profile.tile_completed"), completed, null),
+                ProfileStatTiles.tile(text("user.profile.tile_rating"), rating, ratingCaption));
         VBox walletCard = Components.card(text("user.profile.wallet_title"),
                 Components.wrapped(text("user.profile.wallet_body"), "muted"), wallet);
         Button privacy = new Button(text("legal.privacy"));
@@ -162,7 +163,7 @@ public final class ProfilePage extends UserPage {
                 Components.row(12, privacy, blocked));
         VBox shortcuts = Components.card(text("user.member.activity"),
                 Components.row(12, support), Components.row(12, jobs, listings, applications, notices));
-        VBox column = new VBox(16, Components.card(identity), statsCard, walletCard, details, passwordCard, privacyCard, shortcuts);
+        VBox column = new VBox(16, Components.card(identity), statsRow, walletCard, details, passwordCard, privacyCard, shortcuts);
         column.setMaxWidth(760);
         ScrollPane scroll = new ScrollPane(column);
         scroll.setFitToWidth(true);
@@ -181,8 +182,7 @@ public final class ProfilePage extends UserPage {
         passwordCard.setVisible(context.graph().session().usesPassword());
         passwordCard.setManaged(context.graph().session().usesPassword());
         context.load(() -> context.graph().users().current(context.session()), this::fill);
-        context.load(() -> context.graph().walkListings().memberStats(context.session(), context.session().userId()).orElse(null),
-                this::showStats, code -> showStats(null));
+        context.load(this::loadFigures, this::showFigures, code -> showFigures(Figures.empty()));
     }
 
     private void fill(User loaded) {
@@ -250,21 +250,45 @@ public final class ProfilePage extends UserPage {
                 }, code -> profileStatus.setText(text(code)));
     }
 
-    /** Hides both figures when member_stats has nothing real to show. Never paints a zero or a placeholder star. */
-    private void showStats(MemberStats stats) {
-        boolean showRating = stats != null && stats.showRating();
-        boolean showCompleted = stats != null && stats.showCompleted();
-        rating.setVisible(showRating);
-        rating.setManaged(showRating);
-        completed.setVisible(showCompleted);
-        completed.setManaged(showCompleted);
-        statsCard.setVisible(showRating || showCompleted);
-        statsCard.setManaged(showRating || showCompleted);
-        if (showRating) {
-            rating.setText(text("user.profile.stat_stars", stats.average().orElseThrow().toPlainString()));
+    private Figures loadFigures() {
+        MemberStats stats = context.graph().walkListings().memberStats(context.session(), context.session().userId()).orElse(null);
+        BigDecimal earned = null;
+        int done = stats == null ? 0 : stats.completed();
+        if (context.graph().wallets() != null) {
+            try {
+                var wallet = context.graph().wallets().wallet(context.session());
+                earned = wallet.earned();
+                if (stats == null) {
+                    done = wallet.completedWalks();
+                }
+            } catch (RuntimeException ignored) {
+                earned = null;
+            }
         }
-        if (showCompleted) {
-            completed.setText(text("user.profile.stat_completed", stats.completed()));
+        return new Figures(stats, earned, done);
+    }
+
+    /** Three tiles under the profile. Missing earnings stay as a dash; a member with no reviews shows none. */
+    private void showFigures(Figures figures) {
+        earnings.setText(figures.earned == null ? text("user.profile.tile_none") : text("user.profile.tile_money", money(figures.earned)));
+        completed.setText(Integer.toString(figures.completed));
+        if (figures.stats != null && figures.stats.showRating()) {
+            rating.setText(text("user.profile.tile_stars", figures.stats.average().orElseThrow().toPlainString()));
+            ratingCaption.setText(text("user.profile.tile_reviews", figures.stats.ratings()));
+        } else {
+            rating.setText(text("user.profile.tile_none"));
+            ratingCaption.setText(text("user.profile.tile_reviews_none"));
+        }
+    }
+
+    private static String money(BigDecimal amount) {
+        BigDecimal plain = amount.stripTrailingZeros();
+        return (plain.scale() < 0 ? plain.setScale(0) : plain).toPlainString();
+    }
+
+    private record Figures(MemberStats stats, BigDecimal earned, int completed) {
+        static Figures empty() {
+            return new Figures(null, null, 0);
         }
     }
 
