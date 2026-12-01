@@ -159,4 +159,4 @@ config/             configuration templates
 
 ## Support
 
-WhatsApp: [+994 50 347 73 06](https://wa.me/994503477306)
+WhatsApp: [+994 70 596 99 66](https://wa.me/994705969966)
