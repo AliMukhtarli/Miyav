@@ -64,7 +64,6 @@
     <string name="profile_support">Dəstək xidməti · WhatsApp</string>
     <string name="profile_support_message">Salam! MIYAV dəstək xidmətinə yazıram.</string>
     <string name="profile_stat_stars">%1$s ★</string>
-    <string name="profile_rating_none">Hələ qiymət yoxdur</string>
     <plurals name="profile_rating_count">
         <item quantity="one">%1$d qiymət</item>
         <item quantity="other">%1$d qiymət</item>

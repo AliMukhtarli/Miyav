@@ -29,7 +29,7 @@ Get the latest build from **[Releases](https://github.com/AliMukhtarli/Miyav/rel
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Android 8.0+ | `MIYAV-2.0.6.apk` | Allow "Install unknown apps" for your browser or file manager. versionCode 26. |
+| Android 8.0+ | `MIYAV-2.0.7.apk` | Allow "Install unknown apps" for your browser or file manager. versionCode 27. |
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 

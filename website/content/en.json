@@ -280,7 +280,6 @@
     "earnings": "Earnings",
     "completedJobs": "Completed",
     "rating": "Rating",
-    "reviews": "ratings",
-    "noRating": "No ratings yet"
+    "reviews": "ratings"
   }
 }

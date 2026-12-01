@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.7 — 2026-12-01
+
+### Changed
+- A profile with no rating no longer shows “Hələ qiymət yoxdur” under the rating card. The card stays “—”. A rated profile still shows the review count.
+
 ## 2.0.6 — 2026-12-01
 
 ### Changed

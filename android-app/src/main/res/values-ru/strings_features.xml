@@ -64,7 +64,6 @@
     <string name="profile_support">Поддержка · WhatsApp</string>
     <string name="profile_support_message">Здравствуйте! Пишу в поддержку MIYAV.</string>
     <string name="profile_stat_stars">%1$s ★</string>
-    <string name="profile_rating_none">Оценок пока нет</string>
     <plurals name="profile_rating_count">
         <item quantity="one">%1$d оценка</item>
         <item quantity="few">%1$d оценки</item>

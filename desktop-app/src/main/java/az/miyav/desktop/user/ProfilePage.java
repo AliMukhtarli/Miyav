@@ -268,7 +268,7 @@ public final class ProfilePage extends UserPage {
         return new Figures(stats, earned, done);
     }
 
-    /** Three tiles under the profile. Missing earnings stay as a dash; a member with no reviews shows none. */
+    /** Three tiles under the profile. Missing earnings stay as a dash; a member with no reviews has no caption. */
     private void showFigures(Figures figures) {
         earnings.setText(figures.earned == null ? text("user.profile.tile_none") : text("user.profile.tile_money", money(figures.earned)));
         completed.setText(Integer.toString(figures.completed));
@@ -277,7 +277,7 @@ public final class ProfilePage extends UserPage {
             ratingCaption.setText(text("user.profile.tile_reviews", figures.stats.ratings()));
         } else {
             rating.setText(text("user.profile.tile_none"));
-            ratingCaption.setText(text("user.profile.tile_reviews_none"));
+            ratingCaption.setText(" ");
         }
     }
 

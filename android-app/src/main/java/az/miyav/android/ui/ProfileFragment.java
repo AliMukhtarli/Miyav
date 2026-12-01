@@ -170,11 +170,12 @@ public class ProfileFragment extends Fragment {
             binding.ratingCard.valueView.setText(getString(R.string.profile_stat_stars, Labels.rating(stats.average().orElseThrow())));
             int count = stats.ratings();
             binding.ratingCard.captionView.setText(getResources().getQuantityString(R.plurals.profile_rating_count, count, count));
+            binding.ratingCard.captionView.setVisibility(View.VISIBLE);
         } else {
             binding.ratingCard.valueView.setText(R.string.profile_stat_none);
-            binding.ratingCard.captionView.setText(R.string.profile_rating_none);
+            binding.ratingCard.captionView.setText("");
+            binding.ratingCard.captionView.setVisibility(View.INVISIBLE);
         }
-        binding.ratingCard.captionView.setVisibility(View.VISIBLE);
         String contact = user.phone() == null || user.phone().isBlank() ? user.email() : user.phone();
         String place = user.district().isEmpty() ? user.city() : user.city() + ", " + user.district();
         binding.metaView.setText(place.isEmpty() ? contact : getString(R.string.format_pair, contact, place));

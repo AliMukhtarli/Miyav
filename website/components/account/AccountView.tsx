@@ -225,7 +225,6 @@ type AccountCopy = {
   completedJobs: string;
   rating: string;
   reviews: string;
-  noRating: string;
 };
 
 function AuthPanel({
@@ -299,7 +298,7 @@ function ProfileStats({ config, session, copy }: Omit<PanelProps, "run">) {
   const [earned, setEarned] = useState("—");
   const [completed, setCompleted] = useState("0");
   const [rating, setRating] = useState("—");
-  const [reviews, setReviews] = useState(copy.noRating);
+  const [reviews, setReviews] = useState("");
   useEffect(() => {
     let cancelled = false;
     wallet(config, session)
@@ -324,7 +323,7 @@ function ProfileStats({ config, session, copy }: Omit<PanelProps, "run">) {
     return () => {
       cancelled = true;
     };
-  }, [config, session, copy.noRating, copy.reviews]);
+  }, [config, session, copy.reviews]);
   return (
     <div className="grid grid-cols-3 items-stretch gap-3">
       <article className="flex h-full min-w-0 flex-col rounded-2xl border border-ink/10 bg-paper p-3">

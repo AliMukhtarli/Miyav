@@ -280,7 +280,6 @@
     "earnings": "Заработок",
     "completedJobs": "Выполнено",
     "rating": "Рейтинг",
-    "reviews": "оценок",
-    "noRating": "Оценок пока нет"
+    "reviews": "оценок"
   }
 }
