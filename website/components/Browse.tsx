@@ -15,16 +15,11 @@ import {
 } from "@/lib/catalog";
 import { saveSession } from "@/lib/session";
 
-const kinds = ["vet", "shop", "grooming", "hotel", "hospital", "pharmacy", "training", "transport"] as const;
+const kinds = ["vet", "shop", "grooming"] as const;
 const placeKind: Record<(typeof kinds)[number], string> = {
   vet: "vet",
   shop: "pet_shop",
   grooming: "grooming",
-  hotel: "hotel",
-  hospital: "hospital",
-  pharmacy: "pharmacy",
-  training: "training",
-  transport: "transport",
 };
 
 export function Browse() {

@@ -176,41 +176,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/places_kind_grooming" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/kindChipHotel"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/places_kind_hotel" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/kindChipHospital"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/places_kind_hospital" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/kindChipPharmacy"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/places_kind_pharmacy" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/kindChipTraining"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/places_kind_training" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/kindChipTransport"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/places_kind_transport" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 

@@ -30,10 +30,10 @@ public final class ServicesPage extends UserPage {
     private static final double CITY_RADIUS_METERS = 50_000;
     /**
      * Categories that have real listings in Azerbaijan. Animal hospitals are vet clinics.
-     * Pharmacy, training and transport stay out until there is data to show.
+     * Hotel, pharmacy, training and transport stay out until there is data to show.
      */
     private static final List<Place.Kind> CATEGORIES = List.of(
-            Place.Kind.VET, Place.Kind.PET_SHOP, Place.Kind.GROOMING, Place.Kind.HOTEL);
+            Place.Kind.VET, Place.Kind.PET_SHOP, Place.Kind.GROOMING);
     private final ComboBox<Place.Kind> category = new ComboBox<>();
     private final ComboBox<City> city = new ComboBox<>();
     private final TextField search = new TextField();

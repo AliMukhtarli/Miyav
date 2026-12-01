@@ -590,7 +590,7 @@
     <string name="home_see_all">Смотреть все</string>
     <string name="home_add_pet">Добавить питомца</string>
     <string name="home_search_hint">Поиск объявлений</string>
-    <string name="services_lead">Клиники, магазины, груминг и кинологи.</string>
+    <string name="services_lead">Клиники, магазины и груминг.</string>
     <string name="services_other">Другие услуги</string>
     <string name="place_full_map">Открыть карту</string>
     <string name="places_call">Позвонить</string>

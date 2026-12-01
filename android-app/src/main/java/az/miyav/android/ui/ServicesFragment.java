@@ -25,7 +25,6 @@ public class ServicesFragment extends Fragment {
         bind(binding.serviceVet, Place.Kind.VET);
         bind(binding.serviceShop, Place.Kind.PET_SHOP);
         bind(binding.serviceGrooming, Place.Kind.GROOMING);
-        bind(binding.serviceTraining, Place.Kind.TRAINING);
         square();
         getChildFragmentManager().addOnBackStackChangedListener(this::sync);
         sync();
@@ -85,7 +84,7 @@ public class ServicesFragment extends Fragment {
                 }
                 first.getViewTreeObserver().removeOnGlobalLayoutListener(this);
                 for (ItemServiceCategoryBinding card : new ItemServiceCategoryBinding[]{
-                        binding.serviceVet, binding.serviceShop, binding.serviceGrooming, binding.serviceTraining
+                        binding.serviceVet, binding.serviceShop, binding.serviceGrooming
                 }) {
                     View root = card.getRoot();
                     int side = Math.max(width, root.getMeasuredHeight());

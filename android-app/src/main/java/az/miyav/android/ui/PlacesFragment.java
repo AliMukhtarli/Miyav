@@ -273,10 +273,9 @@ public class PlacesFragment extends Fragment {
         });
     }
 
-    /** Baytar, zoomağaza, grooming və təlimçi səhifələrində şəhər filtri yoxdur. */
+    /** Baytar, zoomağaza və grooming səhifələrində şəhər filtri yoxdur. */
     private void syncCity() {
-        boolean hide = kind == Place.Kind.VET || kind == Place.Kind.PET_SHOP
-                || kind == Place.Kind.GROOMING || kind == Place.Kind.TRAINING;
+        boolean hide = kind == Place.Kind.VET || kind == Place.Kind.PET_SHOP || kind == Place.Kind.GROOMING;
         binding.cityLayout.setVisibility(hide ? View.GONE : View.VISIBLE);
         if (hide) {
             cityName = null;
@@ -596,9 +595,7 @@ public class PlacesFragment extends Fragment {
         } else {
             view.statusBadge.setVisibility(View.GONE);
         }
-        boolean showVerified = place.verified()
-                && place.kind() != Place.Kind.GROOMING
-                && place.kind() != Place.Kind.TRAINING;
+        boolean showVerified = place.verified() && place.kind() != Place.Kind.GROOMING;
         view.verifiedBadge.setVisibility(showVerified ? View.VISIBLE : View.GONE);
         List<String> details = new ArrayList<>();
         place.address().ifPresent(details::add);
@@ -635,12 +632,7 @@ public class PlacesFragment extends Fragment {
         return switch (kind) {
             case PET_SHOP -> R.id.kindChipShop;
             case GROOMING -> R.id.kindChipGrooming;
-            case HOTEL -> R.id.kindChipHotel;
-            case HOSPITAL -> R.id.kindChipHospital;
-            case PHARMACY -> R.id.kindChipPharmacy;
-            case TRAINING -> R.id.kindChipTraining;
-            case TRANSPORT -> R.id.kindChipTransport;
-            case VET -> R.id.kindChipVet;
+            case VET, HOTEL, HOSPITAL, PHARMACY, TRAINING, TRANSPORT -> R.id.kindChipVet;
         };
     }
 
@@ -650,21 +642,6 @@ public class PlacesFragment extends Fragment {
         }
         if (id == R.id.kindChipGrooming) {
             return Place.Kind.GROOMING;
-        }
-        if (id == R.id.kindChipHotel) {
-            return Place.Kind.HOTEL;
-        }
-        if (id == R.id.kindChipHospital) {
-            return Place.Kind.HOSPITAL;
-        }
-        if (id == R.id.kindChipPharmacy) {
-            return Place.Kind.PHARMACY;
-        }
-        if (id == R.id.kindChipTraining) {
-            return Place.Kind.TRAINING;
-        }
-        if (id == R.id.kindChipTransport) {
-            return Place.Kind.TRANSPORT;
         }
         return Place.Kind.VET;
     }

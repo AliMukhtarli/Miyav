@@ -17,7 +17,6 @@ import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -30,6 +29,8 @@ import java.util.regex.Pattern;
  */
 public final class PlacesSection extends AdminSection {
     private static final Pattern COORDINATES = Pattern.compile("^\\s*(-?\\d{1,2}(?:\\.\\d+)?)\\s*[,; ]\\s*(-?\\d{1,3}(?:\\.\\d+)?)\\s*$");
+    /** Vet clinics, pet shops and grooming. The other kinds have no listings in Azerbaijan. */
+    private static final List<Place.Kind> OFFERED = List.of(Place.Kind.VET, Place.Kind.PET_SHOP, Place.Kind.GROOMING);
     private final ListView<Place> list = new ListView<>();
     private final TextField search = new TextField();
     private final ComboBox<Place.Kind> kindFilter = new ComboBox<>();
@@ -113,7 +114,7 @@ public final class PlacesSection extends AdminSection {
         VBox.setVgrow(list, Priority.ALWAYS);
         VBox left = new VBox(10, Components.row(8, search, kindFilter), Components.row(8, showHidden, Components.spacer(), create), list);
 
-        kind.getItems().setAll(Place.Kind.values());
+        kind.getItems().setAll(OFFERED);
         kind.setConverter(kinds);
         hours.setPromptText("Mo-Fr 09:00-19:00; Sa 10:00-16:00");
         coordinates.setPromptText("40.40930, 49.86710");
@@ -171,6 +172,7 @@ public final class PlacesSection extends AdminSection {
         Place.Kind wanted = kindFilter.getValue();
         UUID keep = editing == null ? null : editing.id();
         list.getItems().setAll(places.stream()
+                .filter(place -> OFFERED.contains(place.kind()))
                 .filter(place -> wanted == null || place.kind() == wanted)
                 .filter(place -> showHidden.isSelected() || place.active())
                 .filter(place -> needle.isEmpty() || place.name().toLowerCase(Locale.ROOT).contains(needle)
@@ -234,7 +236,7 @@ public final class PlacesSection extends AdminSection {
     private static List<Place.Kind> filterKinds() {
         List<Place.Kind> kinds = new ArrayList<>();
         kinds.add(null);
-        kinds.addAll(Arrays.asList(Place.Kind.values()));
+        kinds.addAll(OFFERED);
         return kinds;
     }
 
