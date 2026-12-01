@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.5 — 2026-12-01
+
+### Changed
+- Profile statistics are three equal cards: earnings, completed jobs, and rating. The same layout is on Android, the desktop app, and the website account page.
+- The service directory lists only vet clinics, pet shops, and grooming. Animal hospital, pet pharmacy, training, pet transport, and pet hotel are hidden because there are no listings for them in Azerbaijan.
+
 ## 1.8.0 — 2026-11-10
 
 ### Added

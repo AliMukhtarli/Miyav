@@ -29,8 +29,7 @@ Get the latest build from **[Releases](https://github.com/AliMukhtarli/Miyav/rel
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Android 8.0+ | `MIYAV-1.8.0.apk` | Allow "Install unknown apps" for your browser or file manager. Updates 1.7.0 in place. |
-| Windows 10/11 (64-bit) | `MIYAV-Setup-1.8.0.exe` | Self-contained installer with its own Java runtime; nothing else to install. |
+| Android 8.0+ | `MIYAV-2.0.5.apk` | Allow "Install unknown apps" for your browser or file manager. versionCode 25. |
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
