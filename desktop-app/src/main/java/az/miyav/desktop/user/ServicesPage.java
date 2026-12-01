@@ -28,6 +28,12 @@ import java.util.Locale;
 /** The desktop Services directory backed by the same admin-managed Places rows as Android. */
 public final class ServicesPage extends UserPage {
     private static final double CITY_RADIUS_METERS = 50_000;
+    /**
+     * Categories that have real listings in Azerbaijan. Animal hospitals are vet clinics.
+     * Pharmacy, training and transport stay out until there is data to show.
+     */
+    private static final List<Place.Kind> CATEGORIES = List.of(
+            Place.Kind.VET, Place.Kind.PET_SHOP, Place.Kind.GROOMING, Place.Kind.HOTEL);
     private final ComboBox<Place.Kind> category = new ComboBox<>();
     private final ComboBox<City> city = new ComboBox<>();
     private final TextField search = new TextField();
@@ -56,7 +62,7 @@ public final class ServicesPage extends UserPage {
 
     @Override
     protected Node build() {
-        category.getItems().setAll(Place.Kind.values());
+        category.getItems().setAll(CATEGORIES);
         category.setConverter(new StringConverter<>() {
             @Override public String toString(Place.Kind value) {
                 return value == null ? text("filter.all") : text("places.kind." + value.databaseValue());
