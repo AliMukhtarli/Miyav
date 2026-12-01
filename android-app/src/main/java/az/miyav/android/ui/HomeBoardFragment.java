@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Əsas: the member's pets, three services, and three separate listing rails. */
+/** Əsas: the member's pets, four services, and three separate listing rails. */
 public class HomeBoardFragment extends Fragment {
     private static final String TAG = "HomeBoard";
     private static final int RAIL = 10;
@@ -52,6 +52,7 @@ public class HomeBoardFragment extends Fragment {
         shortcut(binding.serviceVet, Place.Kind.VET);
         shortcut(binding.serviceShop, Place.Kind.PET_SHOP);
         shortcut(binding.serviceGrooming, Place.Kind.GROOMING);
+        shortcut(binding.serviceTraining, Place.Kind.TRAINING);
         binding.messagesButton.setOnClickListener(view -> {
             if (Gate.require(this, ProtectedAction.SEND_MESSAGE)) {
                 Ui.nav(this).navigate(R.id.action_global_inbox);

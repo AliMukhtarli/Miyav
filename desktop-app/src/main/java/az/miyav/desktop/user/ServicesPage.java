@@ -29,11 +29,11 @@ import java.util.Locale;
 public final class ServicesPage extends UserPage {
     private static final double CITY_RADIUS_METERS = 50_000;
     /**
-     * Categories that have real listings in Azerbaijan. Animal hospitals are vet clinics.
-     * Hotel, pharmacy, training and transport stay out until there is data to show.
+     * Categories shown in Azerbaijan. Animal hospitals are vet clinics.
+     * Hotel, pharmacy and transport stay out until there is data to show.
      */
     private static final List<Place.Kind> CATEGORIES = List.of(
-            Place.Kind.VET, Place.Kind.PET_SHOP, Place.Kind.GROOMING);
+            Place.Kind.VET, Place.Kind.PET_SHOP, Place.Kind.GROOMING, Place.Kind.TRAINING);
     private final ComboBox<Place.Kind> category = new ComboBox<>();
     private final ComboBox<City> city = new ComboBox<>();
     private final TextField search = new TextField();

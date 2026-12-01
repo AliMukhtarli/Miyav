@@ -29,8 +29,9 @@ import java.util.regex.Pattern;
  */
 public final class PlacesSection extends AdminSection {
     private static final Pattern COORDINATES = Pattern.compile("^\\s*(-?\\d{1,2}(?:\\.\\d+)?)\\s*[,; ]\\s*(-?\\d{1,3}(?:\\.\\d+)?)\\s*$");
-    /** Vet clinics, pet shops and grooming. The other kinds have no listings in Azerbaijan. */
-    private static final List<Place.Kind> OFFERED = List.of(Place.Kind.VET, Place.Kind.PET_SHOP, Place.Kind.GROOMING);
+    /** Vet clinics, pet shops, grooming and training. The other kinds have no listings in Azerbaijan. */
+    private static final List<Place.Kind> OFFERED = List.of(
+            Place.Kind.VET, Place.Kind.PET_SHOP, Place.Kind.GROOMING, Place.Kind.TRAINING);
     private final ListView<Place> list = new ListView<>();
     private final TextField search = new TextField();
     private final ComboBox<Place.Kind> kindFilter = new ComboBox<>();

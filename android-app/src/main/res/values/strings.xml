@@ -589,7 +589,7 @@
     <string name="home_see_all">See all</string>
     <string name="home_add_pet">Add pet</string>
     <string name="home_search_hint">Search listings</string>
-    <string name="services_lead">Clinics, shops and grooming.</string>
+    <string name="services_lead">Clinics, shops, grooming and trainers.</string>
     <string name="services_other">Other services</string>
     <string name="place_full_map">Open map</string>
     <string name="places_call">Call</string>

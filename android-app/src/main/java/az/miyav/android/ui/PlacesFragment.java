@@ -273,9 +273,10 @@ public class PlacesFragment extends Fragment {
         });
     }
 
-    /** Baytar, zoomağaza və grooming səhifələrində şəhər filtri yoxdur. */
+    /** Baytar, zoomağaza, grooming və təlimçi səhifələrində şəhər filtri yoxdur. */
     private void syncCity() {
-        boolean hide = kind == Place.Kind.VET || kind == Place.Kind.PET_SHOP || kind == Place.Kind.GROOMING;
+        boolean hide = kind == Place.Kind.VET || kind == Place.Kind.PET_SHOP
+                || kind == Place.Kind.GROOMING || kind == Place.Kind.TRAINING;
         binding.cityLayout.setVisibility(hide ? View.GONE : View.VISIBLE);
         if (hide) {
             cityName = null;
@@ -595,7 +596,9 @@ public class PlacesFragment extends Fragment {
         } else {
             view.statusBadge.setVisibility(View.GONE);
         }
-        boolean showVerified = place.verified() && place.kind() != Place.Kind.GROOMING;
+        boolean showVerified = place.verified()
+                && place.kind() != Place.Kind.GROOMING
+                && place.kind() != Place.Kind.TRAINING;
         view.verifiedBadge.setVisibility(showVerified ? View.VISIBLE : View.GONE);
         List<String> details = new ArrayList<>();
         place.address().ifPresent(details::add);
@@ -632,7 +635,8 @@ public class PlacesFragment extends Fragment {
         return switch (kind) {
             case PET_SHOP -> R.id.kindChipShop;
             case GROOMING -> R.id.kindChipGrooming;
-            case VET, HOTEL, HOSPITAL, PHARMACY, TRAINING, TRANSPORT -> R.id.kindChipVet;
+            case TRAINING -> R.id.kindChipTraining;
+            case VET, HOTEL, HOSPITAL, PHARMACY, TRANSPORT -> R.id.kindChipVet;
         };
     }
 
@@ -642,6 +646,9 @@ public class PlacesFragment extends Fragment {
         }
         if (id == R.id.kindChipGrooming) {
             return Place.Kind.GROOMING;
+        }
+        if (id == R.id.kindChipTraining) {
+            return Place.Kind.TRAINING;
         }
         return Place.Kind.VET;
     }

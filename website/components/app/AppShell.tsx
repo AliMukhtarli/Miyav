@@ -14,7 +14,7 @@ import {
 
 type Tab = "home" | "near" | "services" | "messages" | "profile";
 
-const categories = ["vet", "shop", "grooming"] as const;
+const categories = ["vet", "shop", "grooming", "training"] as const;
 
 export function AppShell() {
   const { t, locale, setLocale } = useI18n();

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.6 — 2026-12-01
+
+### Changed
+- The completed-jobs profile card is labeled “Tamamlanmış” so the title fits the card.
+- Training is back in the service directory on Android, desktop, the admin console, and the website. Hospital, pharmacy, hotel, and transport stay hidden.
+
 ## 2.0.5 — 2026-12-01
 
 ### Changed
