@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night uses the same white-and-orange tokens as day. The app never follows system dark. -->
+</resources>

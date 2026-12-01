@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #ffffff;
+  --forest: #26352f;
+  --orange: #e99a63;
+  --mint: #fff3e8;
+  --paper: #ffffff;
+  --ink: #26352f;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-cream: #ffffff;
+  --color-forest: #26352f;
+  --color-mint: #fff3e8;
+  --color-paper: #ffffff;
+  --color-ink: #26352f;
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-source-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-manrope), sans-serif;
+  overflow-x: clip;
+}
+
+.app-shell {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.app-shell[data-theme="dark"] {
+  --cream: #121816;
+  --forest: #26352f;
+  --orange: #e99a63;
+  --mint: #3b2819;
+  --paper: #1c2420;
+  --ink: #f4f1ea;
+  color-scheme: dark;
+  background: #121816;
+  color: #f4f1ea;
+}
+
+.app-shell[data-theme="dark"] .bg-paper { background: #1c2420; }
+.app-shell[data-theme="dark"] .bg-cream { background: #121816; }
+.app-shell[data-theme="dark"] .bg-mint { background: #3b2819; }
+.app-shell[data-theme="dark"] .bg-forest { background: #e99a63; }
+.app-shell[data-theme="dark"] .text-forest { color: #e99a63; }
+.app-shell[data-theme="dark"] .text-cream { color: #26352f; }
+.app-shell[data-theme="dark"] .text-ink { color: #f4f1ea; }
+
+.bg-forest { background-color: var(--orange); }
+.bg-forest.text-cream { color: #26352f; }
+.app-shell[data-theme="dark"] .bg-forest { background-color: #e99a63; }
+.app-shell[data-theme="dark"] .text-forest { color: #e99a63; }
+
+::selection {
+  background: #fff3e8;
+  color: #26352f;
+}
+
+:focus-visible {
+  outline: 2px solid #e99a63;
+  outline-offset: 3px;
+}
+
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    padding-inline: 4rem;
+  }
+}
