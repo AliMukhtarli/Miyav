@@ -14,10 +14,12 @@
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
             fx:controller="az.miyav.desktop.HomeController" styleClass="screen">
     <left>
-        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="252" minWidth="232" spacing="2"/>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="200" prefWidth="252" styleClass="sidebar">
+            <VBox fx:id="sidebar" spacing="2"/>
+        </ScrollPane>
     </left>
     <center>
-        <VBox>
+        <VBox maxWidth="Infinity" maxHeight="Infinity">
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <padding>
                     <Insets top="26" right="28" bottom="12" left="28"/>

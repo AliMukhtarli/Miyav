@@ -32,12 +32,11 @@ public final class MiyavDesktopApp extends Application {
         this.stage = stage;
         this.graph = graphFactory.get();
         stage.setTitle("MIYAV");
+        stage.setOnShown(event -> WindowFrame.place(stage));
         var icon = MiyavDesktopApp.class.getResourceAsStream("miyav-icon.png");
         if (icon != null) {
             stage.getIcons().add(new Image(icon));
         }
-        stage.setMinWidth(1120);
-        stage.setMinHeight(700);
         graph.session().prime();
         showDiscover();
         stage.show();
@@ -110,9 +109,22 @@ public final class MiyavDesktopApp extends Application {
         });
         try {
             Parent root = loader.load();
-            Scene scene = new Scene(root, 1360, 860);
+            boolean restore = stage.isShowing() && stage.getWidth() > 0 && stage.getHeight() > 0;
+            double width = stage.getWidth();
+            double height = stage.getHeight();
+            double x = stage.getX();
+            double y = stage.getY();
+            Scene scene = new Scene(root);
             scene.getStylesheets().add(MiyavDesktopApp.class.getResource("miyav.css").toExternalForm());
             stage.setScene(scene);
+            if (restore) {
+                stage.setWidth(width);
+                stage.setHeight(height);
+                stage.setX(x);
+                stage.setY(y);
+            } else {
+                WindowFrame.place(stage);
+            }
         } catch (IOException exception) {
             throw new IllegalStateException("Unable to open " + fxml, exception);
         }

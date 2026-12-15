@@ -5,6 +5,7 @@ import az.miyav.domain.adoption.ApplicationStatus;
 import az.miyav.domain.pet.Pet;
 import az.miyav.domain.pet.PetStatus;
 import az.miyav.desktop.PhotoViewer;
+import az.miyav.desktop.WindowFrame;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
@@ -234,6 +235,7 @@ public final class AdoptionSection extends AdminSection {
         Scene scene = new Scene(scroll, 520, 680);
         scene.getStylesheets().add(AdoptionSection.class.getResource("/az/miyav/desktop/miyav.css").toExternalForm());
         stage.setScene(scene);
+        stage.setOnShown(event -> WindowFrame.keepInside(stage));
         stage.show();
     }
 

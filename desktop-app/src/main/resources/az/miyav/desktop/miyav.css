@@ -148,6 +148,11 @@
     -fx-border-width: 0 1 0 0;
 }
 
+.member-sidebar > .viewport,
+.sidebar > .viewport {
+    -fx-background-color: transparent;
+}
+
 .toggle-button.nav-item {
     -fx-background-color: transparent;
     -fx-border-color: transparent;

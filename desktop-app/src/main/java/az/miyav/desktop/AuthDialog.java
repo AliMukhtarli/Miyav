@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
@@ -119,10 +120,16 @@ final class AuthDialog {
         root.getStyleClass().addAll("screen", "sheet");
         root.setPadding(new Insets(28));
         root.setPrefWidth(420);
+        root.setMaxWidth(420);
+        ScrollPane scroll = new ScrollPane(root);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.getStyleClass().add("detail-scroll");
         showChoices();
-        Scene scene = new Scene(root);
+        Scene scene = new Scene(scroll);
         scene.getStylesheets().add(MiyavDesktopApp.class.getResource("miyav.css").toExternalForm());
         stage.setScene(scene);
+        stage.setOnShown(event -> WindowFrame.keepInside(stage));
         stage.setOnHidden(event -> {
             if (google != null) {
                 google.cancel();
@@ -156,6 +163,9 @@ final class AuthDialog {
         form.setManaged(false);
         status.setText("");
         stage.sizeToScene();
+        if (stage.isShowing()) {
+            WindowFrame.keepInside(stage);
+        }
     }
 
     private void openForm(boolean register) {
@@ -171,6 +181,9 @@ final class AuthDialog {
         submit.setText(graph.text(register ? "auth.register" : "auth.login"));
         status.setText("");
         stage.sizeToScene();
+        if (stage.isShowing()) {
+            WindowFrame.keepInside(stage);
+        }
         email.requestFocus();
     }
 

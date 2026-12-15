@@ -1,5 +1,6 @@
 package az.miyav.desktop.user;
 
+import az.miyav.desktop.WindowFrame;
 import az.miyav.desktop.admin.Components;
 import az.miyav.domain.location.Districts;
 import az.miyav.domain.pet.Pet;
@@ -310,6 +311,7 @@ public final class ProfilePage extends UserPage {
         VBox box = new VBox(16, Components.label(text(titleKey), "sheet-title"), scroll, close);
         box.setPadding(new javafx.geometry.Insets(22));
         stage.setScene(new javafx.scene.Scene(box, 620, 480));
+        stage.setOnShown(event -> WindowFrame.keepInside(stage));
         stage.show();
     }
 

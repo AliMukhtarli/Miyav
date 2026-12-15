@@ -12,6 +12,7 @@
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
@@ -24,6 +25,7 @@
             <padding>
                 <Insets top="20" right="24" bottom="12" left="24"/>
             </padding>
+            <ScrollPane hbarPolicy="AS_NEEDED" vbarPolicy="NEVER" fitToHeight="true" pannable="true" styleClass="detail-scroll">
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Label fx:id="modeBadge" styleClass="badge"/>
                 <Region HBox.hgrow="ALWAYS"/>
@@ -33,25 +35,28 @@
                 <Button fx:id="adminButton" onAction="#onAdmin" styleClass="ghost" mnemonicParsing="false"/>
                 <Button fx:id="accountButton" onAction="#onAccount" styleClass="primary" mnemonicParsing="false"/>
             </HBox>
-            <HBox fx:id="searchRow" spacing="10" alignment="CENTER_LEFT">
+            </ScrollPane>
+            <FlowPane fx:id="searchRow" hgap="10" vgap="8" prefWrapLength="2400" alignment="CENTER_LEFT">
                 <ToggleButton fx:id="adoptionMode" onAction="#onAdoptionMode" styleClass="chip" mnemonicParsing="false"/>
                 <ToggleButton fx:id="walkMode" onAction="#onWalkMode" styleClass="chip" mnemonicParsing="false"/>
-                <TextField fx:id="search" onAction="#onSearch" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="search" onAction="#onSearch" prefWidth="280"/>
                 <ComboBox fx:id="species" prefWidth="150"/>
                 <ComboBox fx:id="city" prefWidth="150"/>
                 <ToggleButton fx:id="savedOnly" onAction="#onSearch" styleClass="ghost" mnemonicParsing="false"/>
-            </HBox>
-            <HBox fx:id="filterRow" spacing="10" alignment="CENTER_LEFT">
+            </FlowPane>
+            <FlowPane fx:id="filterRow" hgap="10" vgap="8" prefWrapLength="2400" alignment="CENTER_LEFT">
                 <ComboBox fx:id="gender" prefWidth="200"/>
                 <ComboBox fx:id="age" prefWidth="220"/>
                 <ToggleButton fx:id="vaccinatedOnly" onAction="#onSearch" styleClass="ghost" mnemonicParsing="false"/>
                 <ComboBox fx:id="sort" prefWidth="170"/>
                 <Hyperlink fx:id="resetFilters" onAction="#onResetFilters" styleClass="link"/>
-            </HBox>
+            </FlowPane>
         </VBox>
     </top>
     <left>
-        <VBox styleClass="member-sidebar" prefWidth="248" minWidth="220" spacing="10">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="200" prefWidth="248" styleClass="member-sidebar">
+        <content>
+        <VBox spacing="10" fillWidth="true">
             <padding>
                 <Insets top="22" right="14" bottom="18" left="14"/>
             </padding>
@@ -61,6 +66,8 @@
             </VBox>
             <VBox fx:id="nav" spacing="4" VBox.vgrow="ALWAYS"/>
         </VBox>
+        </content>
+        </ScrollPane>
     </left>
     <center>
         <SplitPane fx:id="discoverPane" dividerPositions="0.4" styleClass="split">
@@ -75,9 +82,9 @@
                     </padding>
                     <Label fx:id="placeholder" wrapText="true" styleClass="muted"/>
                     <StackPane fx:id="photoFrame" styleClass="photo-placeholder" alignment="CENTER" style="-fx-background-radius: 18;"
-                               minWidth="520" minHeight="340" maxWidth="520" maxHeight="340">
+                               prefWidth="520" prefHeight="340" minWidth="200" minHeight="130">
                         <Label fx:id="photoGlyph" styleClass="photo-glyph"/>
-                        <ImageView fx:id="photo" fitWidth="520" fitHeight="340" preserveRatio="false"/>
+                        <ImageView fx:id="photo" preserveRatio="false"/>
                     </StackPane>
                     <Label fx:id="name" styleClass="detail-title"/>
                     <Label fx:id="facts" wrapText="true" styleClass="muted"/>
@@ -85,12 +92,12 @@
                     <Label fx:id="place" wrapText="true" styleClass="muted"/>
                     <Label fx:id="publisher" wrapText="true"/>
                     <Label fx:id="contact" wrapText="true" styleClass="muted"/>
-                    <HBox fx:id="actions" spacing="8">
+                    <FlowPane fx:id="actions" hgap="8" vgap="8" prefWrapLength="2400">
                         <Button fx:id="favoriteButton" onAction="#onFavorite" styleClass="ghost" mnemonicParsing="false"/>
                         <Button fx:id="applyButton" onAction="#onApply" styleClass="primary" mnemonicParsing="false"/>
                         <Button fx:id="contactButton" onAction="#onContact" styleClass="ghost" mnemonicParsing="false"/>
                         <Button fx:id="chatButton" onAction="#onChat" styleClass="ghost" mnemonicParsing="false"/>
-                    </HBox>
+                    </FlowPane>
                 </VBox>
             </ScrollPane>
         </SplitPane>

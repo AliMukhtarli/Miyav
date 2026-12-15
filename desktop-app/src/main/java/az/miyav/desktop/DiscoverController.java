@@ -53,6 +53,7 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -111,8 +112,8 @@ public final class DiscoverController {
     @FXML private ToggleButton walkMode;
     @FXML private BorderPane root;
     @FXML private VBox nav;
-    @FXML private HBox searchRow;
-    @FXML private HBox filterRow;
+    @FXML private FlowPane searchRow;
+    @FXML private FlowPane filterRow;
     @FXML private SplitPane discoverPane;
     @FXML private Button chatButton;
     @FXML private Label tagline;
@@ -132,6 +133,7 @@ public final class DiscoverController {
     @FXML private ComboBox<PetSort> sort;
     @FXML private Hyperlink resetFilters;
     @FXML private ListView<Pet> listings;
+    @FXML private VBox detail;
     @FXML private Label placeholder;
     @FXML private ImageView photo;
     @FXML private StackPane photoFrame;
@@ -142,7 +144,7 @@ public final class DiscoverController {
     @FXML private Label place;
     @FXML private Label publisher;
     @FXML private Label contact;
-    @FXML private HBox actions;
+    @FXML private FlowPane actions;
     @FXML private Button favoriteButton;
     @FXML private Button applyButton;
     @FXML private Button contactButton;
@@ -217,6 +219,7 @@ public final class DiscoverController {
         sort.setOnAction(event -> reload());
         resetFilters.setText(graph.text("filters.reset"));
 
+        detail.widthProperty().addListener((observable, before, width) -> resizePhoto());
         listings.setCellFactory(view -> new PetCell());
         listings.getSelectionModel().selectedItemProperty().addListener((observable, before, pet) -> show(pet));
         chatButton.setText("💬 " + graph.text("discover.write_owner"));
@@ -667,6 +670,24 @@ public final class DiscoverController {
         });
     }
 
+    /** Shrinks the listing photo with the detail column instead of keeping a fixed 520×340 block. */
+    private void resizePhoto() {
+        resizePhoto(photo.getImage());
+    }
+
+    private void resizePhoto(javafx.scene.image.Image image) {
+        double available = detail.getWidth() - 48;
+        double width = PHOTO_WIDTH;
+        double height = PHOTO_HEIGHT;
+        if (available >= 200) {
+            width = Math.min(PHOTO_WIDTH, available);
+            height = Math.round(width * PHOTO_HEIGHT / PHOTO_WIDTH);
+        }
+        photoFrame.setPrefSize(width, height);
+        photoFrame.setMaxSize(width, height);
+        Components.fill(photo, image, width, height, 18);
+    }
+
     private void show(Pet pet) {
         selected = pet;
         boolean visible = pet != null;
@@ -690,7 +711,7 @@ public final class DiscoverController {
         description.setText(pet.description());
         place.setText(pet.location() == null || pet.location().name().isEmpty()
                 ? "" : graph.text("discover.location", pet.location().name()));
-        Components.fill(photo, null, PHOTO_WIDTH, PHOTO_HEIGHT, 18);
+        resizePhoto();
         publisher.setText("");
         contact.setText("");
         boolean signedIn = graph.session().signedIn();
@@ -705,7 +726,7 @@ public final class DiscoverController {
         if (!pet.photoPaths().isEmpty()) {
             image(pet.photoPaths().get(0), 1040, image -> {
                 if (selected != null && selected.id().equals(petId)) {
-                    Components.fill(photo, image, PHOTO_WIDTH, PHOTO_HEIGHT, 18);
+                    resizePhoto(image);
                 }
             });
         }
@@ -775,6 +796,7 @@ public final class DiscoverController {
         root.setPadding(new Insets(28));
         root.setAlignment(Pos.TOP_LEFT);
         stage.setScene(scene(root));
+        stage.setOnShown(event -> WindowFrame.keepInside(stage));
         stage.showAndWait();
     }
 
@@ -888,6 +910,7 @@ public final class DiscoverController {
             root.setPadding(new Insets(24));
             root.setPrefWidth(480);
             stage.setScene(scene(root));
+            stage.setOnShown(event -> WindowFrame.keepInside(stage));
         }
 
         void open() {
